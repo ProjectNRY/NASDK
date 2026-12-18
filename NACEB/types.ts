@@ -63,6 +63,7 @@ export abstract class PipelineHandler {
 // id/name/pipelineName may be omitted at push time; pushEvent fills them in.
 export interface EventInterface {
   readonly id: string
+  readonly from?: string
   name: string
   pipelineName: string     // resolved at push: alias.pipelineName overrides; else must be self-carried
   payload: unknown

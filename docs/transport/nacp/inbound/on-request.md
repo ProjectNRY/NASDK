@@ -26,6 +26,7 @@ Ability Request 不构建 AutoSubscribe。
 
 ```ts
 {
+  from: message.from,
   target: message.meta.target ?? "",
   payload: message.payload,
   reqId: message.id,

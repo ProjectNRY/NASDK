@@ -19,6 +19,7 @@ interface Processor {
 }
 
 interface ProcessorSpec {
+  from: string
   target: string
   payload: unknown
   reqId: string
@@ -34,6 +35,7 @@ interface ProcessorHooks {
 
 | 字段 | 作用 |
 | --- | --- |
+| `from` | 发起本次请求的 App ID，经过 Gateway 转发时保持不变 |
 | `target` | 要调用的Event或Ability名称 |
 | `payload` | 不透明的业务输入 |
 | `reqId` | NACP Request ID，用于关联过程消息、结果与信号 |

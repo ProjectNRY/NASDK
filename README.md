@@ -3,8 +3,8 @@
   <h1>NASDK</h1>
   <p>面向长时任务的多应用通信与有限资源工作流运行时</p>
   <span>
-  <a href="https://github.com/ChenYFan/NASDK/actions/workflows/test.yml">
-    <img src="https://github.com/ChenYFan/NASDK/actions/workflows/test.yml/badge.svg" alt="Test" />
+  <a href="https://github.com/ProjectNRY/NASDK/actions/workflows/test.yml">
+    <img src="https://github.com/ProjectNRY/NASDK/actions/workflows/test.yml/badge.svg" alt="Test" />
   </a>
   |
   <a href="https://nasdk.eurekac.cn">
@@ -40,12 +40,12 @@ npm install @nyirusu/nasdk
 
 | 分支 | 触发方式 | npm | GitHub Release |
 | --- | --- | --- | --- |
-| `qa` | Actions → **Publish NASDK** → **Run workflow**，选择 `qa` | `X.Y.Z-qa-1`、`X.Y.Z-qa-2` …，dist-tag `qa` | 同版本的 `v` 标签，标记为 Pre-release |
+| `dev` | Actions → **Publish NASDK** → **Run workflow**，选择 `dev` | `X.Y.Z-dev-1`、`X.Y.Z-dev-2` …，dist-tag `dev` | 同版本的 `v` 标签，标记为 Pre-release |
 | `main` | push 后自动校验并发布未发布的基础版本 | `X.Y.Z`，dist-tag `latest` | 同版本的正式 Release |
 
-QA 序号按基础版本独立递增，同时检查 npm 上已有版本和 Git 标签。QA 安装命令：`npm install @nyirusu/nasdk@qa`。正式发布前，请更新 `package.json` 和 `package-lock.json` 的基础版本。
+预发布序号按基础版本独立递增，同时检查 npm 上已有版本和 Git 标签。安装开发版请运行 `npm install @nyirusu/nasdk@dev`。正式发布前，请更新 `package.json` 和 `package-lock.json` 的基础版本。
 
-首次启用时，在 npm 的 `@nyirusu/nasdk` 包设置中添加 [Trusted Publisher](https://docs.npmjs.com/trusted-publishers)：选择 GitHub Actions，填写 `ChenYFan/NASDK` 和工作流文件名 `release.yml`。工作流通过 OIDC 获取发布权限，无需配置长期 npm token。GitHub Release 使用工作流的 `GITHUB_TOKEN`。
+首次启用时，在 npm 的 `@nyirusu/nasdk` 包设置中添加 [Trusted Publisher](https://docs.npmjs.com/trusted-publishers)：选择 GitHub Actions，填写 `ProjectNRY/NASDK` 和工作流文件名 `release.yml`。工作流通过 OIDC 获取发布权限，无需配置长期 npm token。GitHub Release 使用工作流的 `GITHUB_TOKEN`。
 
 ## License
 

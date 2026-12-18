@@ -23,7 +23,7 @@ export class NACPAdaptor implements EventProcessor {
   push(spec: ProcessorSpec, hooks: ProcessorHooks): string {
     let eventId: string
     try {
-      eventId = this.naceb.pushEvent({ name: spec.target, payload: spec.payload })
+      eventId = this.naceb.pushEvent({ name: spec.target, payload: spec.payload, from: spec.from })
     } catch (err: any) {
       hooks.onResponse({ error: errorDetail(err) }, false, REJECTED)
       return ''

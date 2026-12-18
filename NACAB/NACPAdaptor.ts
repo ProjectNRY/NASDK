@@ -13,7 +13,7 @@ export class NACPAdaptor implements AbilityProcessor {
   list() { return this.nacab.listAbility() }
 
   push(spec: ProcessorSpec, hooks: ProcessorHooks): void {
-    this.nacab.invoke(spec.target, spec.payload).then(
+    this.nacab.invoke(spec.target, spec.payload, spec.from).then(
       result => hooks.onResponse(result, true),
       err => hooks.onResponse({ error: errorDetail(err) }, false, FAILED),
     )

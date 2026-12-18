@@ -4,7 +4,7 @@
 
 官方包与自定义包使用相同接口，通过 `app.nact.use()` 注册。
 
-推荐以 [官方 Provider 源码](https://github.com/ChenYFan/NASDK/tree/main/packages)为模板重新实现，选择与目标传输、运行时接近的包即可。
+推荐以 [官方 Provider 源码](https://github.com/ProjectNRY/NASDK/tree/main/packages)为模板重新实现，选择与目标传输、运行时接近的包即可。
 
 :::warning
 官方 Provider 只提供基础传输，不内置身份鉴权或完整的安全措施。

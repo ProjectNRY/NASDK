@@ -20,6 +20,7 @@ export abstract class AbilityHandler<R = unknown> {
 
 export class AbilityInstance {
   readonly id!: string
+  readonly from?: string
   readonly input!: unknown
   // Reference frozen, contents writable.
   readonly state!: Record<string, any>
@@ -30,9 +31,10 @@ export class AbilityInstance {
 
   _bus!: EventBus
 
-  constructor(handlerName: string, input: unknown) {
+  constructor(handlerName: string, input: unknown, from?: string) {
     const ro = (k: string, v: unknown) => Object.defineProperty(this, k, { value: v, writable: false, enumerable: true })
     ro('id', uid('ability'))
+    ro('from', from)
     ro('input', input)
     ro('state', {})
   }

@@ -4,7 +4,7 @@ import type { NACTPeerId, Peer, TransportSpec } from '../NACT/types.ts'
 export interface AbilityProcessorHandler {
   name: string
   description: string
-  execute(payload: unknown): unknown | Promise<unknown>
+  execute(payload: unknown, from?: string): unknown | Promise<unknown>
 }
 
 export interface NAppOpts {

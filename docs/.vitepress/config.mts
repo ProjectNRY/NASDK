@@ -314,7 +314,7 @@ export default defineConfig({
       ],
     },
     socialLinks: [
-      { icon: "github", link: "https://github.com/ChenYFan/NASDK" },
+      { icon: "github", link: "https://github.com/ProjectNRY/NASDK" },
     ],
     search: { provider: "local" },
     outline: { level: [2, 3], label: "本页内容" },

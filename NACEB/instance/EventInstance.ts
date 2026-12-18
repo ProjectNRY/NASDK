@@ -6,6 +6,7 @@ import { VetoT } from '../errors.ts'
 
 export class EventInstance implements EventInterface {
   readonly id!: string
+  readonly from?: string
   name!: string
   pipelineName!: string
   payload!: unknown
@@ -24,6 +25,7 @@ export class EventInstance implements EventInterface {
     this.ctrl = ctrl
     const ro = (k: string, v: unknown) => Object.defineProperty(this, k, { value: v, writable: false, enumerable: true })
     ro('id', event.id)
+    ro('from', event.from)
     this.name = event.name; this.pipelineName = event.pipelineName; this.payload = event.payload
     this.scope = event.scope; this.blockedBy = event.blockedBy; this.parentId = event.parentId
     this.bypassConsume = !!opts?.bypassConsume

@@ -1,6 +1,6 @@
 {
   "name": "@nyirusu/nasdk",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Nyirusu Application SDK, a general-purpose transport and dispatch framework",
   "author": "CyanFalse",
   "license": "MIT",
@@ -89,6 +89,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ChenYFan/NASDK.git"
+    "url": "git+https://github.com/ProjectNRY/NASDK.git"
   }
 }

@@ -580,7 +580,7 @@ export class NACP {
     }
 
     proc.push(
-      { target: msg.meta.target ?? '', payload: msg.payload, reqId },
+      { from: msg.from, target: msg.meta.target ?? '', payload: msg.payload, reqId },
       {
         onProcess: (chunk) => { this.napp.bus.emit(callProcessName(kind, reqId), chunk) },
         onResponse: (result, isOk, whyNotOk) => {

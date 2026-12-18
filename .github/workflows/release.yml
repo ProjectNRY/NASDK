@@ -13,7 +13,7 @@ jobs:
   release:
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa')
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/dev')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -42,10 +42,10 @@ jobs:
             exit 1
           fi
 
-          if [[ "$GITHUB_REF_NAME" == qa ]]; then
+          if [[ "$GITHUB_REF_NAME" == dev ]]; then
             versions=$(npm view "$name" versions --json --prefer-online)
             max=0
-            prefix="$base-qa-"
+            prefix="$base-dev-"
             while IFS= read -r candidate; do
               [[ "$candidate" == "$prefix"* ]] || continue
               n=${candidate#"$prefix"}
@@ -55,7 +55,7 @@ jobs:
             version="$prefix$((max + 1))"
             echo 'publish=true' >> "$GITHUB_OUTPUT"
             echo 'release=true' >> "$GITHUB_OUTPUT"
-            echo 'dist_tag=qa' >> "$GITHUB_OUTPUT"
+            echo 'dist_tag=dev' >> "$GITHUB_OUTPUT"
           else
             version=$base
             versions=$(npm view "$name" versions --json --prefer-online)
@@ -96,7 +96,7 @@ jobs:
           VERSION: ${{ steps.plan.outputs.version }}
           DIST_TAG: ${{ steps.plan.outputs.dist_tag }}
         run: |
-          if [[ "$DIST_TAG" == qa ]]; then
+          if [[ "$DIST_TAG" == dev ]]; then
             npm version "$VERSION" --no-git-tag-version --workspaces=false
           fi
           npm publish --workspaces=false --access public --tag "$DIST_TAG"
@@ -113,6 +113,6 @@ jobs:
             exit 0
           fi
           args=(--latest)
-          if [[ "$DIST_TAG" == qa ]]; then args=(--prerelease --latest=false); fi
+          if [[ "$DIST_TAG" == dev ]]; then args=(--prerelease --latest=false); fi
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "$tag" --generate-notes "${args[@]}"

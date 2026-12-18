@@ -39,7 +39,7 @@ export class NACAB {
     this.handlers.set(name, new class extends AbilityHandler {
       readonly name = name
       readonly description = description
-      async execute(this: AbilityInstance) { return execute(this.input) }
+      async execute(this: AbilityInstance) { return execute(this.input, this.from) }
     }())
   }
 
@@ -52,7 +52,7 @@ export class NACAB {
   }
 
   // Rethrows the ORIGINAL error.
-  async invoke(name: string, input: unknown): Promise<unknown> {
+  async invoke(name: string, input: unknown, from?: string): Promise<unknown> {
     const h = this.handlers.get(name)
     if (!h) {
       // No instance exists yet, so emit the runtime error before throwing.
@@ -61,7 +61,7 @@ export class NACAB {
       throw err
     }
 
-    const t = new AbilityInstance(name, input)
+    const t = new AbilityInstance(name, input, from)
     t._bus = this.eventBus
     this._emit('log', t.id, { layer: LAYER, id: t.id, msg: `invoke '${name}'`, opt: { name } })
 

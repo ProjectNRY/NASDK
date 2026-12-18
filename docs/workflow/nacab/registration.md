@@ -34,6 +34,7 @@ Handler是无状态、可复用的逻辑定义。`execute()`的`this`绑定到�
 | --- | --- |
 | `this.id` | 本次调用的唯一ID |
 | `this.input` | 本次调用输入 |
+| `this.from` | 请求发起方的 App ID，本地调用默认是 `undefined` |
 | `this.state` | 本次调用的临时状态空间 |
 | `this.status` | 当前执行状态 |
 
@@ -58,7 +59,7 @@ nacab.register({
 })
 ```
 
-闭包只接收输入，不绑定AbilityInstance。该形式用于[AbilityProcessor](../processor/ability-processor)的`register()`接口，也是NApp注册`NApp.*`内建Ability的入口。
+闭包通过 `execute(input, from)` 接收输入和调用方 App ID，不绑定AbilityInstance。该形式用于[AbilityProcessor](../processor/ability-processor)的`register()`接口，也是NApp注册`NApp.*`内建Ability的入口。
 
 ## 声明
 

@@ -31,6 +31,7 @@ export type AbilitiesList = Ability[]
 export interface Declaration { events: EventList; abilities: AbilitiesList }
 
 export interface ProcessorSpec {
+  from: string       // requesting App ID, preserved across Gateway forwarding
   target: string     // ability/event name (already split from the full name)
   payload: any       // opaque business load
   reqId: string      // NACP pairing anchor (request.id); the processor body never sees it

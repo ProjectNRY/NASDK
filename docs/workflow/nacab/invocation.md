@@ -15,6 +15,7 @@ const result = await nacab.invoke('math.add', { a: 1, b: 2 })
 ```ts
 class AbilityInstance {
   readonly id: string
+  readonly from?: string
   readonly input: unknown
   readonly state: Record<string, any>
 

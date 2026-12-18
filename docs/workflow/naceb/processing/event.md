@@ -13,6 +13,7 @@ Event的创建方式见[构造一个NACEB](../construction)。
 ```ts
 interface EventInterface {
   readonly id: string
+  readonly from?: string
   name: string
   pipelineName: string
   payload: unknown
@@ -25,6 +26,7 @@ interface EventInterface {
 | 字段           | 作用                                      |
 | -------------- | ----------------------------------------- |
 | `id`           | Event的唯一ID                             |
+| `from`         | 请求发起方的 App ID，本地事件默认是 `undefined` |
 | `name`         | Event名称                                 |
 | `pipelineName` | 处理本Event的Pipeline名称                 |
 | `payload`      | 交给Pipeline处理的业务数据                |

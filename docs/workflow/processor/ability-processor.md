@@ -14,7 +14,7 @@ interface AbilityProcessor extends Processor {
 interface AbilityProcessorHandler {
   name: string
   description: string
-  execute(payload: unknown): unknown | Promise<unknown>
+  execute(payload: unknown, from?: string): unknown | Promise<unknown>
 }
 ```
 
@@ -38,7 +38,7 @@ Adaptor将Processor调用直接映射到`nacab.invoke()`：
 
 ```text
 Processor.push(spec, hooks)
-  → nacab.invoke(spec.target, spec.payload)
+  → nacab.invoke(spec.target, spec.payload, spec.from)
       → fulfilled → hooks.onResponse(result, true)
       → rejected  → hooks.onResponse(
                        { error },

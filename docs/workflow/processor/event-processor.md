@@ -48,7 +48,7 @@ Adaptor只使用NACEB公开接口，将Processor操作映射到EventInstance。
 
 ```text
 Processor.push(spec, hooks)
-  → pushEvent({ name: spec.target, payload: spec.payload })
+  → pushEvent({ name: spec.target, payload: spec.payload, from: spec.from })
   → Event停在idle
   → 监听runtime:message
   → 挂载afterTDone与afterTFailure
